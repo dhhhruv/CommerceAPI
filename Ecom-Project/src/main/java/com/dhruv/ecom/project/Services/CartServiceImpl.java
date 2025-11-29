@@ -215,7 +215,7 @@ public class CartServiceImpl implements CartService{
 
         return cartDTO;
     }
-
+//commentssssss sss
     @Transactional
     @Override
     public String deleteProductFromCart(Long cartId, Long productId) {
@@ -272,9 +272,11 @@ public class CartServiceImpl implements CartService{
         Cart cart = new Cart();
         cart.setTotalPrice(0.00);
         cart.setUser(authUtil.loggedInUser());
-
+        cartRepository.save(cart);
         Cart newCart = cartRepository.save(cart); //Saving the cart into the repository/DB
         return newCart;
 
     }
+
+
 }
